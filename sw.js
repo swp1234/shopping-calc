@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'shopping-calc-';
-const CACHE_NAME = `${CACHE_PREFIX}v3-bridge225-pngld`;
+const CACHE_NAME = `${CACHE_PREFIX}v4-bridge225-pngld`;
 const APP_SCOPE = '/shopping-calc/';
 const ASSETS = [
     './',
