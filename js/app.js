@@ -352,6 +352,13 @@ const tipCultures = {
     }
 };
 
+// Locale text first; the Korean table above is only the fallback.
+function tipText(country, field, fallback) {
+    const key = `tip.tipCultures.${country}.${field}`;
+    const value = window.i18n?.t(key);
+    return value && value !== key ? value : fallback;
+}
+
 function updateTipInfo() {
     const country = document.getElementById('tip-country').value;
     const culture = tipCultures[country];
@@ -360,9 +367,9 @@ function updateTipInfo() {
         const tipInfoEl = document.getElementById('tip-info');
         tipInfoEl.innerHTML = '';
         const strong = document.createElement('strong');
-        strong.textContent = `${culture.name} 팁 문화: `;
+        strong.textContent = `${tipText(country, 'name', culture.name)}: `;
         const span = document.createElement('span');
-        span.textContent = culture.info;
+        span.textContent = tipText(country, 'info', culture.info);
         tipInfoEl.appendChild(strong);
         tipInfoEl.appendChild(span);
 
